@@ -1,64 +1,33 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <title>Fetching Content...</title>
+  <meta charset="UTF-8">
+  <title>Fullscreen GIF Loader</title>
   <style>
-    body.loader-page {
+    html, body {
       margin: 0;
-      height: 100vh;
-      background: linear-gradient(135deg, #ffffff, #e3f2fd); /* soft white → light blue */
+      padding: 0;
+      height: 100%;
+      background: #ffffff;
       display: flex;
-      flex-direction: column;
-      align-items: center;
       justify-content: center;
-      font-family: "Segoe UI", Arial, sans-serif;
+      align-items: center;
     }
 
-    .emoji-loader {
-      display: flex;
-      gap: 40px;
-      margin-bottom: 30px;
-    }
-
-    .emoji-loader span {
-      font-size: 64px;
-      animation: bounce 0.8s infinite alternate ease-in-out;
-      filter: hue-rotate(190deg) saturate(200%); /* shifts emoji colors toward blue */
-      text-shadow: 0 0 8px rgba(33,150,243,0.6); /* glowing blue effect */
-    }
-
-    .emoji-loader span:nth-child(2) { animation-delay: 0.2s; }
-    .emoji-loader span:nth-child(3) { animation-delay: 0.4s; }
-
-    @keyframes bounce {
-      to { transform: translateY(-20px); }
-    }
-
-    p {
-      font-size: 20px;
-      color: #1565c0;
-      font-weight: 500;
-      letter-spacing: 0.5px;
+    .fullscreen-loader img {
+      width: 100vw;
+      height: 100vh;
+      object-fit: cover;
     }
   </style>
-</head>
-<body class="loader-page">
-  <div class="emoji-loader">
-    <span>🐶</span> <!-- dog -->
-    <span>🐰</span> <!-- rabbit -->
-    <span>🐱</span> <!-- cat -->
-  </div>
-  <p>Fetching your content...</p>
-
   <script>
-    setTimeout(() => location.href = "../content.html", 10000);
+    // Redirect after 10 seconds (adjust as needed)
+    setTimeout(()=>location.href="../content.html",10000);
   </script>
+</head>
+<body>
+ 
+    <img src="2.gif" alt="Loading...">
+  </div>
 </body>
-</html>
-
-
-
-
-
-
+</html> 

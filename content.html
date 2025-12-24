@@ -35,7 +35,7 @@
 function goNext() {
   let step = Number(sessionStorage.getItem("loaderStep"));
   step++;
-  if (step <= 12) {
+  if (step <= 10) {
     sessionStorage.setItem("loaderStep", step);
     window.location.href = "loaders/loader" + String(step).padStart(2, "0") + ".html";
   } else {

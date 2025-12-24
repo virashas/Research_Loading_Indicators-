@@ -1,14 +1,64 @@
 <!DOCTYPE html>
-<html>
-<head><link rel="stylesheet" href="../style.css"></head>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Fetching Content...</title>
+  <style>
+    body.loader-page {
+      margin: 0;
+      height: 100vh;
+      background: linear-gradient(135deg, #ffffff, #e3f2fd); /* soft white → light blue */
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-family: "Segoe UI", Arial, sans-serif;
+    }
+
+    .emoji-loader {
+      display: flex;
+      gap: 40px;
+      margin-bottom: 30px;
+    }
+
+    .emoji-loader span {
+      font-size: 64px;
+      animation: bounce 0.8s infinite alternate ease-in-out;
+      filter: hue-rotate(190deg) saturate(200%); /* shifts emoji colors toward blue */
+      text-shadow: 0 0 8px rgba(33,150,243,0.6); /* glowing blue effect */
+    }
+
+    .emoji-loader span:nth-child(2) { animation-delay: 0.2s; }
+    .emoji-loader span:nth-child(3) { animation-delay: 0.4s; }
+
+    @keyframes bounce {
+      to { transform: translateY(-20px); }
+    }
+
+    p {
+      font-size: 20px;
+      color: #1565c0;
+      font-weight: 500;
+      letter-spacing: 0.5px;
+    }
+  </style>
+</head>
 <body class="loader-page">
-<div class="skeleton-search"></div>
-<div class="skeleton-list"><div></div><div></div><div></div></div>
-<p>Loading search results...</p>
-<style>
-.skeleton-search { width:60%; height:40px; border-radius:8px; background:#ddd; margin-bottom:30px; }
-.skeleton-list div { width:70%; height:18px; background:#ddd; border-radius:6px; margin:14px 0; }
-</style>
-<script>setTimeout(()=>location.href="../content.html",10000);</script>
+  <div class="emoji-loader">
+    <span>🐶</span> <!-- dog -->
+    <span>🐰</span> <!-- rabbit -->
+    <span>🐱</span> <!-- cat -->
+  </div>
+  <p>Fetching your content...</p>
+
+  <script>
+    setTimeout(() => location.href = "../content.html", 10000);
+  </script>
 </body>
 </html>
+
+
+
+
+
+
