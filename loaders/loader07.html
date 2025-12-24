@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Loading DataSearch...</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <style>
+    :root {
+      --bg: #ffffff;          /* white background for clarity */
+      --shim1: #dcdcdc;       /* darker gray shimmer */
+      --shim2: #f0f0f0;       /* lighter gray shimmer */
+      --shim3: #dcdcdc;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      font-family: "Segoe UI", Arial, sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 980px;
+      padding: 32px 20px;
+      display: grid;
+      gap: 24px;
+      opacity: 0;
+      transition: opacity 0.8s ease;
+    }
+
+    .visible { opacity: 1; }
+
+    .skeleton {
+      background: linear-gradient(90deg, var(--shim1) 25%, var(--shim2) 50%, var(--shim3) 75%);
+      background-size: 200% 100%;
+      animation: shimmer 1.4s infinite;
+      border-radius: 8px;
+    }
+
+    @keyframes shimmer {
+      0% { background-position: -200% 0; }
+      100% { background-position: 200% 0; }
+    }
+
+    .search-bar { height: 48px; width: 100%; }
+    .title-bar { height: 24px; width: 280px; margin-top: 20px; }
+    .subtitle-bar { height: 16px; width: 480px; margin-top: 12px; }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-top: 24px;
+    }
+
+    .card {
+      background: #fafafa;
+      padding: 16px;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+      display: grid;
+      gap: 10px;
+      opacity: 0;
+      transition: opacity 0.6s ease;
+    }
+
+    .card.visible { opacity: 1; }
+
+    .line-title { height: 18px; width: 70%; }
+    .line-desc { height: 12px; width: 90%; }
+
+    .footer {
+      display: flex;
+      justify-content: center;
+      margin-top: 32px;
+      opacity: 0;
+      transition: opacity 0.8s ease;
+    }
+
+    .footer.visible { opacity: 1; }
+
+    .next-btn {
+      height: 44px;
+      width: 120px;
+      border-radius: 22px;
+    }
+  </style>
+</head>
+<body>
+  <main class="container" id="loader">
+    <div class="skeleton search-bar" id="search"></div>
+    <div class="skeleton title-bar" id="title"></div>
+    <div class="skeleton subtitle-bar" id="subtitle"></div>
+
+    <div class="grid">
+      <div class="card" id="card1">
+        <div class="skeleton line-title"></div>
+        <div class="skeleton line-desc"></div>
+      </div>
+      <div class="card" id="card2">
+        <div class="skeleton line-title"></div>
+        <div class="skeleton line-desc"></div>
+      </div>
+      <div class="card" id="card3">
+        <div class="skeleton line-title"></div>
+        <div class="skeleton line-desc"></div>
+      </div>
+      <div class="card" id="card4">
+        <div class="skeleton line-title"></div>
+        <div class="skeleton line-desc"></div>
+      </div>
+      <div class="card" id="card5">
+        <div class="skeleton line-title"></div>
+        <div class="skeleton line-desc"></div>
+      </div>
+      <div class="card" id="card6">
+        <div class="skeleton line-title"></div>
+        <div class="skeleton line-desc"></div>
+      </div>
+    </div>
+
+    <div class="footer" id="footer">
+      <div class="skeleton next-btn"></div>
+    </div>
+  </main>
+
+  <script>
+    // Sequential reveal
+    setTimeout(() => document.getElementById("loader").classList.add("visible"), 2000);
+    setTimeout(() => document.getElementById("search").style.opacity = 1, 2000);
+    setTimeout(() => document.getElementById("title").style.opacity = 1, 4000);
+    setTimeout(() => document.getElementById("subtitle").style.opacity = 1, 4500);
+
+    const cards = ["card1","card2","card3","card4","card5","card6"];
+    cards.forEach((id, i) => {
+      setTimeout(() => document.getElementById(id).classList.add("visible"), 5500 + i * 300);
+    });
+
+    setTimeout(() => document.getElementById("footer").classList.add("visible"), 8000);
+    setTimeout(() => window.location.href = "../content.html", 10000);
+  </script>
+</body>
+</html>
+
+

@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Search Results</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="logo">DataSearch</div>
+  <input class="search-input" placeholder="Search reports, analytics, records..." />
+</header>
+
+<main class="page">
+  <section class="page-header">
+    <h2>Recommended Results</h2>
+    <p>Based on your recent interactions and preferences</p>
+  </section>
+
+  <section class="results-grid">
+    <article class="result-card"><h3>Market Analysis Report</h3><p>Insights into recent market trends.</p></article>
+    <article class="result-card"><h3>User Behavior Study</h3><p>Evaluation of user interaction patterns.</p></article>
+    <article class="result-card"><h3>System Performance Metrics</h3><p>Detailed response time and efficiency metrics.</p></article>
+    <article class="result-card"><h3>UX Evaluation Summary</h3><p>Findings related to waiting time and satisfaction.</p></article>
+    <article class="result-card"><h3>Predictive Analytics</h3><p>Data-driven insights using recent datasets.</p></article>
+    <article class="result-card"><h3>Operational Dashboard</h3><p>Overview of KPIs and performance indicators.</p></article>
+  </section>
+
+  <div class="next-section">
+    <button class="secondary-btn" onclick="goNext()">Next</button>
+  </div>
+</main>
+
+<script>
+function goNext() {
+  let step = Number(sessionStorage.getItem("loaderStep"));
+  step++;
+  if (step <= 12) {
+    sessionStorage.setItem("loaderStep", step);
+    window.location.href = "loaders/loader" + String(step).padStart(2, "0") + ".html";
+  } else {
+    window.location.href = "thankyou.html";
+  }
+}
+</script>
+</body>
+</html>

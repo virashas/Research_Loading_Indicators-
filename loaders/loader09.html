@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html>
+<head><link rel="stylesheet" href="../style.css"></head>
+<body class="loader-page">
+<div class="skeleton-header"></div>
+<div class="skeleton-grid">
+  <div class="skeleton-card"></div>
+  <div class="skeleton-card"></div>
+  <div class="skeleton-card"></div>
+</div>
+<p>Loading analytics...</p>
+<style>
+.skeleton-header { width:50%; height:24px; background:#ddd; border-radius:6px; margin-bottom:30px; }
+.skeleton-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:24px; width:80%; }
+.skeleton-card {
+  height:130px; border-radius:12px;
+  background:linear-gradient(90deg,#eee,#ddd,#eee);
+  background-size:200% 100%; animation:shimmer 1.5s infinite;
+}
+@keyframes shimmer { to{background-position:-200% 0;} }
+</style>
+<script>setTimeout(()=>location.href="../content.html",10000);</script>
+</body>
+</html>

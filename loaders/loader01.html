@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html>
+<head><link rel="stylesheet" href="../style.css"></head>
+<body class="loader-page">
+<div class="spinner"></div>
+<p>Loading...</p>
+<style>
+.spinner {
+  width:60px; height:60px;
+  border:6px solid #ddd;
+  border-top:6px solid #2196f3;
+  border-radius:50%;
+  animation:spin 1s linear infinite;
+}
+@keyframes spin { to { transform:rotate(360deg);} }
+</style>
+<script>setTimeout(()=>location.href="../content.html",10000);</script>
+</body>
+</html>

@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Loading Experience Study</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<section class="hero">
+  <div class="hero-box">
+    <h1>Loading Experience Study</h1>
+    <p class="hero-text">
+      This study examines how different loading indicators influence user perception, waiting time, and overall experience.
+    </p>
+    <div class="hero-info">
+      <div><h3>12</h3><span>Loading Indicators</span></div>
+      <div><h3>4</h3><span>Indicator Types</span></div>
+      <div><h3>UX</h3><span>Evaluation</span></div>
+    </div>
+    <button class="primary-btn" onclick="startStudy()">Start Study</button>
+  </div>
+</section>
+
+<script>
+function startStudy() {
+  sessionStorage.setItem("loaderStep", "1");
+  window.location.href = "loaders/loader01.html";
+}
+</script>
+</body>
+</html>
