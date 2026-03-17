@@ -1,13 +1,53 @@
 <!DOCTYPE html>
-<html>
-<head><link rel="stylesheet" href="../style.css"></head>
-<body class="loader-page">
-<div class="dots">● ● ●</div>
-<p>Fetching content...</p>
-<style>
-.dots { font-size:30px; color:#2196f3; animation:blink 1.5s infinite; }
-@keyframes blink { 50% { opacity:0.3; } }
-</style>
-<script>setTimeout(()=>location.href="../content.html",10000);</script>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Loading...</title>
+  <style>
+    body {
+      height: 100vh;
+      background: #f4f6f9; /* light background */
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      font-family: "Segoe UI", Arial, sans-serif;
+      color: #4092f0; /* deep blue text */
+    }
+
+    .icon {
+      font-size: 48px;
+      margin-bottom: 15px;
+      color: #2196f3; /* vibrant blue */
+      animation: pulse 1.2s infinite;
+    }
+
+    @keyframes pulse {
+      0%   { transform: scale(1); opacity: 1; }
+      50%  { transform: scale(1.2); opacity: 0.7; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    .message {
+      font-size: 18px;
+      text-align: center;
+      margin-bottom: 8px;
+    }
+
+    .subtext {
+      font-size: 14px;
+      opacity: 0.7;
+    }
+  </style>
+</head>
+<body>
+ 
+  <div class="message">Please wait<br>Loading...</div>
+  
+
+  <script>
+    // Redirect to next loader after 10s
+    setTimeout(() => location.href = "../content.html", 10000);
+  </script>
 </body>
 </html>
